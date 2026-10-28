@@ -6536,8 +6536,10 @@
       "blocks": [
         {
           "type": "verse",
-          "text": "1Soldații guvernatorului au dus pe Isus în sala de judecată, şi au adunat în jurul lui toată grupa soldaților.",
-          "noteRefs": [],
+          "text": "1Soldații guvernatorului au dus pe Isus în sala de judecată*, şi au adunat în jurul lui toată grupa soldaților.",
+          "noteRefs": [
+            41
+          ],
           "align": "justify"
         },
         {
@@ -6560,6 +6562,12 @@
           "text": "5După ce şi-au bătut astfel joc de el, l-au dezbrăcat de haină, l-au îmbrăcat cu hainele lui, şi l-au dus să-l răstignească.",
           "noteRefs": []
         }
+      ],
+      "notes": [
+        {
+          "number": 41,
+          "text": "În latinește această sală se numea praetorium (românește pretoriu) și era locul în care guvernatorul roman își exercita funcția juridică, căci avea 2 funcții: cea politică de guvernator, și cea juridică de judecător suprem în provincie. Conform legii romane, doar el putea emite o sentință de condamnare la moarte, de aceea era nevoie de decizia lui."
+        }
       ]
     },
     {
@@ -6573,7 +6581,7 @@
           "type": "verse",
           "text": "1Pe când ieşeau afară din oraș, au întâlnit pe un om din Cirene* pe nume Simon, şi l-au obligat să meargă cu ei, ca să ducă crucea lui Isus.",
           "noteRefs": [
-            41
+            42
           ],
           "align": "justify"
         },
@@ -6581,7 +6589,7 @@
           "type": "verse",
           "text": "2Când au ajuns la un loc numit Golgota,* care se traduce prin: „Locul craniului” și",
           "noteRefs": [
-            42
+            43
           ]
         },
         {
@@ -6612,11 +6620,11 @@
       ],
       "notes": [
         {
-          "number": 41,
+          "number": 42,
           "text": "107:1 oraș antic important din nordul Africii, respectiv Libia de azi, întemeiat pe la 630 în. Cr. de greci. Era capitala regiunii antice numită Cirenaica. A devenit cunoscut pentru bogăția sa, și ca centru al filozofiei grecești, iar credința creștină a găsit teren prielnic acolo. Un număr însemnat de iudei s-au stabilit acolo în antichitate. In prezent mai există doar ruine ale fostului oraș"
         },
         {
-          "number": 42,
+          "number": 43,
           "text": "107:2 acesta este cuvânt ebraic și/sau aramaic"
         }
       ]
@@ -6678,7 +6686,7 @@
           "type": "verse",
           "text": "2Cam pe la ora 3 după masa, Isus a strigat cu glas tare, spunând: „Eli, Eli, Lama Sabactani?”* ceea ce se traduce prin: „Dumnezeul meu, Dumnezeul meu, pentru ce m-ai părăsit?”",
           "noteRefs": [
-            43
+            44
           ]
         },
         {
@@ -6704,7 +6712,7 @@
       ],
       "notes": [
         {
-          "number": 43,
+          "number": 44,
           "text": "109:2 acestea sunt cuvinte ebraice și/sau aramaice"
         }
       ]
@@ -6760,7 +6768,7 @@
           "type": "verse",
           "text": "1La venirea serii, a venit un om bogat din Arimateea*, numit Iosif, care era şi el ucenic al lui Isus.",
           "noteRefs": [
-            44
+            45
           ],
           "align": "justify"
         },
@@ -6818,7 +6826,7 @@
       ],
       "notes": [
         {
-          "number": 44,
+          "number": 45,
           "text": "Arimateea este una din cele câteva localități menționate în NT, a căror poziție nu se cunoaște cu exactitate. Se apreciază totuși că Arimateea se afla la oarecare distanță nord de Ierusalim. Eusebiu din Cezareea o menționează în scrierea sa numită Onomasticon."
         }
       ]
@@ -6914,13 +6922,13 @@
           "type": "verse",
           "text": "5Deci soldații au luat banii, şi au făcut cum li s-a spus. Zvonul acesta s-a răspândit pretutindeni, printre Iudei, și continuă până în ziua de azi.*",
           "noteRefs": [
-            45
+            46
           ]
         }
       ],
       "notes": [
         {
-          "number": 45,
+          "number": 46,
           "text": "113:5 formularea „ziua de azi” nu se referă la ziua în care cititorul citește textul evangheliei, ci la ziua în care s-a scris evanghelia aceasta de prima dată"
         }
       ]
