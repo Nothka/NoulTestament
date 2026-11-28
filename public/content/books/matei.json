@@ -6122,7 +6122,7 @@
       "blocks": [
         {
           "type": "verse",
-          "text": "1Atunci Isus a mers cu ei într-un loc numit Ghetsimani,* şi a zis ucenicilor: „Şedeţi aici pînă voi merge acolo să mă rog”.",
+          "text": "1Atunci Isus a mers cu ei într-un loc numit Ghetsimani,* şi a zis ucenicilor: „Staţi aici până voi merge acolo să mă rog”.",
           "noteRefs": [
             38
           ],
@@ -6335,7 +6335,9 @@
           "type": "verse",
           "text": "1Petru însă şedea afară în curte iar o servitoare a venit la el, şi i-a spus: „Şi tu erai cu Isus Galileanul!”",
           "noteRefs": [],
-          "align": "justify"
+          "align": "center",
+          "offsetX": -1.03,
+          "offsetY": 0.37
         },
         {
           "type": "verse",
@@ -6364,7 +6366,7 @@
         },
         {
           "type": "verse",
-          "text": "7Şi Petru şi-a adus aminte de vorba, pe care i-o spusese Isus: „Înainte de a cânta cocoşul, te vei lepăda de mine de trei ori.” El a ieşit afară şi a plâns cu amar. Domnul Isus este dus la Pilat (vineri dimineața)",
+          "text": "7Şi Petru şi-a adus aminte de vorba, pe care i-o spusese Isus: „Înainte de a cânta cocoşul, te vei lepăda de mine de trei ori.” El a ieşit afară şi a plâns cu amar.\n",
           "noteRefs": []
         },
         {
