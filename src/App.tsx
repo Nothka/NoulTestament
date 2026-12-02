@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { DEFAULT_READING_WIDTH, resolveReadingWidth } from './reading-layout.js';
 import { renderInlineMarkup, renderTextWithNotes, trimVerseTextStart } from './markup';
@@ -8,6 +8,7 @@ import {
   EditorBar,
   EditorLogin,
   PassageEditor,
+  contentFingerprint,
   readStoredSession,
   readStoredWork,
   storeSession,
@@ -140,6 +141,10 @@ function App() {
   // Read before the first render so the save effect below cannot clear the
   // store while the content is still being fetched.
   const [storedWork] = useState<StoredWork | null>(() => (isEditorRoute ? readStoredWork() : null));
+  // The text exactly as it was fetched, before any unpublished work was laid
+  // over it. Set aside work is fingerprinted against this, never against the
+  // edited copy, so "has the published text moved on?" can be answered later.
+  const publishedRef = useRef<TestamentData | null>(null);
   const [changes, setChanges] = useState<PendingChange[]>(() => storedWork?.changes ?? []);
   const [isWorkStored, setIsWorkStored] = useState(true);
   const [editorMode, setEditorMode] = useState<EditorMode>('text');
@@ -159,6 +164,26 @@ function App() {
   }>({ kind: 'idle', message: '' });
 
   const isEditing = isEditorRoute && Boolean(session);
+  const [visitorsToday, setVisitorsToday] = useState<number | null>(null);
+
+  // Readers only: the editor's own visits would inflate the count. Repeats the
+  // same day are folded together by the server, so StrictMode's double run is harmless.
+  useEffect(() => {
+    if (!isEditorRoute) {
+      fetch('/.netlify/functions/visits', { method: 'POST' }).catch(() => {});
+    }
+  }, [isEditorRoute]);
+
+  useEffect(() => {
+    if (!isEditing) {
+      return;
+    }
+
+    fetch('/.netlify/functions/visits', { headers: { authorization: `Bearer ${session}` } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => setVisitorsToday(typeof body?.today === 'number' ? body.today : null))
+      .catch(() => setVisitorsToday(null));
+  }, [isEditing, session]);
 
   useEffect(() => {
     let isMounted = true;
@@ -169,17 +194,48 @@ function App() {
           return;
         }
 
-        setData(storedWork ? withStoredFiles(nextData, storedWork.files) : nextData);
+        publishedRef.current = nextData;
 
-        if (storedWork) {
-          const count = storedWork.changes.length;
+        if (!storedWork) {
+          setData(nextData);
+        } else {
+          // Work is only put back over a file that has not changed since it was
+          // set aside. A file that has moved on keeps what is published: the
+          // alternative is reinstating an old copy of a whole book and wiping
+          // out everything published in the meantime, without a word.
+          const usable: Record<string, unknown> = {};
+          const staleBooks: string[] = [];
 
-          setPublishStatus({
-            kind: 'ok',
-            message: count === 1
+          for (const [path, content] of Object.entries(storedWork.files)) {
+            const base = storedWork.bases?.[path];
+            const published = contentFingerprint(fileContent(nextData, path));
+
+            if (base !== undefined && base === published) {
+              usable[path] = content;
+            } else {
+              staleBooks.push(bookNameForPath(nextData, path));
+            }
+          }
+
+          const kept = storedWork.changes.filter((change) => change.path in usable);
+
+          setData(withStoredFiles(nextData, usable));
+          setChanges(kept);
+
+          const keptNote = kept.length === 0
+            ? ''
+            : kept.length === 1
               ? 'Am păstrat modificarea pe care nu ai publicat-o.'
-              : `Am păstrat cele ${count} modificări pe care nu le-ai publicat.`,
-          });
+              : `Am păstrat cele ${kept.length} modificări pe care nu le-ai publicat.`;
+
+          setPublishStatus(staleBooks.length === 0
+            ? { kind: 'ok', message: keptNote }
+            : {
+              kind: 'error',
+              message: `${keptNote} Textul publicat s-a schimbat între timp la: ${staleBooks.join(', ')}. `
+                + 'Modificările tale nepublicate de acolo nu au mai putut fi păstrate, ca să nu șteargă '
+                + 'ce s-a publicat între timp. Textul publicat este cel corect; fă din nou acele corecturi.',
+            });
         }
 
         if (!nextData.introduction) {
@@ -214,6 +270,9 @@ function App() {
           at: Date.now(),
           changes,
           files: Object.fromEntries(dirtyPaths.map((path) => [path, fileContent(data, path)])),
+          bases: Object.fromEntries(dirtyPaths.map(
+            (path) => [path, contentFingerprint(fileContent(publishedRef.current ?? data, path))],
+          )),
         },
     ));
   }, [isEditing, data, changes]);
@@ -1172,6 +1231,7 @@ function App() {
           verseNumberSpacing={data.introduction?.verseNumberSpacing ?? null}
           onReadingWidth={(amount) => setReadingSetting('readingwidth', amount)}
           readingWidth={data.introduction?.readingWidth ?? null}
+          visitorsToday={visitorsToday}
           onMode={(next) => {
             setEditorMode(next);
             setDraft(null);
@@ -1333,6 +1393,13 @@ function fileContent(data: TestamentData, path: string) {
 }
 
 /** Puts locally kept edits back over the freshly loaded content. */
+/** The book a content path belongs to, for saying which text moved on. */
+function bookNameForPath(data: TestamentData, path: string) {
+  const id = path.replace('public/content/books/', '').replace('.json', '');
+
+  return data.books.find((book) => book.id === id)?.navTitle ?? id;
+}
+
 function withStoredFiles(data: TestamentData, files: Record<string, unknown>): TestamentData {
   return {
     introduction: (files[INTRODUCTION_PATH] as Introduction) ?? data.introduction,

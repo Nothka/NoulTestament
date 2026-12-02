@@ -189,7 +189,33 @@ export type StoredWork = {
   at: number;
   changes: PendingChange[];
   files: Record<string, unknown>;
+  /**
+   * A fingerprint of the *published* file each stored copy was made from.
+   *
+   * Unpublished work is kept as whole files, so putting it back means writing
+   * those copies over whatever is published now. That is right only while the
+   * published text has not moved on. Without this, work set aside days earlier
+   * silently reinstated an old copy of a book and undid everything published in
+   * between — which is exactly what happened to Matei 1.
+   */
+  bases?: Record<string, string>;
 };
+
+/**
+ * A cheap fingerprint of one content file. Only ever compared with another
+ * fingerprint of the same file, to answer "has this changed since?", so the
+ * hash needs to be stable and quick rather than cryptographic.
+ */
+export function contentFingerprint(content: unknown) {
+  const text = JSON.stringify(content) ?? '';
+  let hash = 5381;
+
+  for (let index = 0; index < text.length; index += 1) {
+    hash = ((hash * 33) ^ text.charCodeAt(index)) >>> 0;
+  }
+
+  return `${text.length}:${hash.toString(36)}`;
+}
 
 export function readStoredWork(): StoredWork | null {
   try {
@@ -343,6 +369,7 @@ export function EditorBar({
   onVerseNumberSpacing,
   readingWidth,
   onReadingWidth,
+  visitorsToday,
 }: {
   changeCount: number;
   mode: EditorMode;
@@ -356,6 +383,7 @@ export function EditorBar({
   onVerseNumberSpacing: (amount: number | null) => void;
   readingWidth: number | null;
   onReadingWidth: (amount: number | null) => void;
+  visitorsToday: number | null;
 }) {
   const width = resolveReadingWidth(readingWidth);
   const widthPercent = Math.round(width / DEFAULT_READING_WIDTH * 100);
@@ -434,6 +462,12 @@ export function EditorBar({
       {status.message ? (
         <span className={status.kind === 'error' ? 'editor-bar-error' : 'editor-bar-ok'}>
           {status.message}
+        </span>
+      ) : null}
+
+      {visitorsToday !== null ? (
+        <span className="editor-bar-visitors" title="Persoane diferite care au deschis site-ul azi">
+          Vizitatori azi <strong>{visitorsToday}</strong>
         </span>
       ) : null}
 

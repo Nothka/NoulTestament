@@ -13,6 +13,7 @@
     "check:footnotes": "node scripts/check-footnotes.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

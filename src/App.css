@@ -660,6 +660,32 @@ sup.note-callout {
   font-size: 0.85rem;
 }
 
+/* Information, not an action: a quiet chip so it never reads as a button. */
+.editor-bar-visitors {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e0d5c6;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 5px 6px 5px 12px;
+  color: #7a6a58;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.editor-bar-visitors strong {
+  min-width: 1.6em;
+  border-radius: 999px;
+  background: #fbeadb;
+  padding: 2px 8px;
+  color: #cc5500;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 .editor-bar-ok { color: #1b6b3a; font-size: 0.85rem; font-weight: 700; }
 .editor-bar-error { color: #a30f2d; font-size: 0.85rem; font-weight: 700; }
 

@@ -12,3 +12,6 @@ pnpm-debug.log*
 
 # graphify generated output
 graphify-out/
+
+# Local Netlify folder
+.netlify
