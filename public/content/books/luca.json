@@ -3461,7 +3461,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "le-au înțeles",
+          "text": "",
           "noteRefs": [],
           "align": "justify"
         },
@@ -3562,7 +3562,7 @@
         },
         {
           "type": "verse",
-          "text": "8Vai de voi, cărturari şi farisei făţarnici! Pentru că voi sunteţi ca mormintele ascunse, peste care oamenii trec fără să ştie.”",
+          "text": "8Vai de voi, cărturari şi farisei făţarnici! Pentru că voi sunteţi ca mormintele ascunse, peste care oamenii trec fără să ştie.” \n",
           "noteRefs": []
         },
         {
@@ -5449,7 +5449,7 @@
       "notes": [
         {
           "number": 104,
-          "text": "84:4 sau sicomor"
+          "text": "84:4 se mai poate spune și sicomor"
         }
       ]
     },
@@ -6319,7 +6319,7 @@
           "type": "verse",
           "text": "1Când a sosit ora, Isus a şezut la masă cu cei doisprezece apostoli.",
           "noteRefs": [],
-          "align": "justify"
+          "align": "center"
         },
         {
           "type": "verse",
@@ -6348,7 +6348,7 @@
         },
         {
           "type": "verse",
-          "text": "7Tot astfel, după ce au mâncat, a luat paharul şi li l-a dat, zicând: „Acest pahar este legământul cel nou, făcut în sângele meu care se varsă pentru voi. Descoperirea trădătorului (joi seara)",
+          "text": "7Tot astfel, după ce au mâncat, a luat paharul şi li l-a dat, zicând: „Acest pahar este legământul cel nou, făcut în sângele meu care se varsă pentru voi. \n\n_Descoperirea trădătorului (joi seara) _\n\n",
           "noteRefs": []
         },
         {
